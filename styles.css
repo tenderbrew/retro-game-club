@@ -9295,3 +9295,420 @@ html {
 .game-screenshot-item:focus-visible,
 .gallery-image-link:focus-visible { outline: 3px solid var(--color-gold); outline-offset: 4px; }
 .gallery-image-link { display: block; }
+
+/* ==========================================================================
+   Catch-Up Mania (annual December event): hub page, notes and archive card.
+   Every selector is prefixed "cu-"; existing components are not restyled.
+   ========================================================================== */
+.cu-page [hidden] {
+  display: none !important;
+}
+
+.cu-dek {
+  font-family: var(--font-heading);
+  font-size: 0.9rem;
+  letter-spacing: 0.03em;
+  color: var(--color-gold);
+  margin: -0.25rem 0 1.25rem;
+}
+
+.cu-montage:hover {
+  transform: none;
+  border-color: var(--color-border);
+}
+
+.cu-intro {
+  font-size: 1.05rem;
+  line-height: 1.6;
+  margin: 0 0 2rem;
+}
+
+.cu-rules {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.cu-rules li {
+  position: relative;
+  padding: 0.5rem 0.75rem 0.5rem 1.9rem;
+  background-color: var(--color-bg-alt);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  line-height: 1.5;
+}
+
+.cu-rules li::before {
+  content: "\2605";
+  position: absolute;
+  left: 0.65rem;
+  top: 0.5rem;
+  color: var(--color-gold);
+}
+
+.cu-empty {
+  color: var(--color-text-muted);
+  margin: 0;
+}
+
+.cu-tally {
+  font-family: var(--font-heading);
+  color: var(--color-gold);
+  margin: 0 0 0.75rem;
+}
+
+.cu-claims-list,
+.cu-unclaimed-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.cu-unclaimed-list {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+}
+
+.cu-unclaimed-item,
+.cu-claims-list li {
+  padding: 0.45rem 0.65rem;
+  background-color: var(--color-bg-alt);
+  border: 1px solid var(--color-border);
+  border-left-width: 3px;
+  border-radius: var(--radius-sm);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.cu-unclaimed-item a,
+.cu-claims-list a {
+  color: var(--color-text);
+  font-weight: bold;
+}
+
+.cu-unclaimed-item a:hover,
+.cu-unclaimed-item a:focus-visible,
+.cu-claims-list a:hover,
+.cu-claims-list a:focus-visible {
+  color: var(--color-gold);
+}
+
+.cu-unclaimed-game,
+.cu-claim-game {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--color-text-dim);
+}
+
+.cu-tier {
+  display: inline-block;
+  font-family: var(--font-heading);
+  font-size: 0.7rem;
+  font-weight: bold;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.05rem 0.4rem;
+  border: 1px solid currentColor;
+  border-radius: var(--radius-sm);
+  margin-right: 0.35rem;
+  vertical-align: 0.1em;
+}
+
+.cu-tier-gold { border-left-color: var(--color-gold); }
+.cu-tier-gold .cu-tier { color: var(--color-gold); }
+.cu-tier-silver { border-left-color: var(--color-silver); }
+.cu-tier-silver .cu-tier { color: var(--color-silver); }
+.cu-tier-bronze { border-left-color: var(--color-bronze); }
+.cu-tier-bronze .cu-tier { color: var(--color-bronze); }
+.cu-tier-bonus { border-left-color: #8fb8ff; }
+.cu-tier-bonus .cu-tier { color: #8fb8ff; }
+
+.cu-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1rem;
+  padding: 0.75rem;
+  margin: 0 0 1.25rem;
+  background-color: var(--color-bg-alt);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+.cu-filter {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.cu-filter label {
+  font-family: var(--font-heading);
+  font-size: 0.8rem;
+  color: var(--color-gold);
+}
+
+.cu-filter select,
+.cu-filter-reset {
+  font: inherit;
+  font-size: 0.9rem;
+  min-height: 2.25rem;
+  max-width: 100%;
+  padding: 0.25rem 0.5rem;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+.cu-filter-check input {
+  width: 1.1rem;
+  height: 1.1rem;
+  margin: 0;
+  accent-color: var(--color-gold);
+}
+
+.cu-filter-reset {
+  cursor: pointer;
+}
+
+.cu-filter-reset:hover,
+.cu-filter-reset:focus-visible {
+  border-color: var(--color-gold);
+}
+
+.cu-filter-status {
+  flex-basis: 100%;
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--color-text-dim);
+}
+
+.cu-group + .cu-group {
+  margin-top: 2rem;
+}
+
+.cu-group-title {
+  font-family: var(--font-heading);
+  font-size: 0.95rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+  margin: 0 0 0.75rem;
+}
+
+.cu-games {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+  gap: 1rem;
+  align-items: start;
+}
+
+.cu-game {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+  grid-template-areas:
+    "cover info"
+    "trophies trophies";
+  gap: 0.75rem;
+  padding: 0.75rem;
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+.cu-game-cover {
+  grid-area: cover;
+  display: block;
+}
+
+.cu-game-cover img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-sm);
+}
+
+.cu-game-info {
+  grid-area: info;
+  min-width: 0;
+}
+
+.cu-game-info p {
+  margin: 0;
+}
+
+.cu-game-when {
+  font-family: var(--font-heading);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+}
+
+.cu-game-title {
+  margin: 0.15rem 0 0.2rem;
+  font-size: 1.05rem;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.cu-game-title a {
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.cu-game-title a:hover,
+.cu-game-title a:focus-visible {
+  color: var(--color-gold);
+}
+
+.cu-game-info .cu-game-platform {
+  margin-bottom: 0.35rem;
+  font-size: 0.85rem;
+  color: var(--color-text-dim);
+}
+
+.cu-game-wtp {
+  font-size: 0.85rem;
+  color: var(--color-gold);
+}
+
+.cu-trophies {
+  grid-area: trophies;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.cu-trophy {
+  padding: 0.5rem 0.65rem;
+  background-color: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-left-width: 3px;
+  border-radius: var(--radius-sm);
+  overflow-wrap: anywhere;
+}
+
+.cu-trophy p {
+  margin: 0;
+}
+
+.cu-trophy-head {
+  line-height: 1.4;
+}
+
+.cu-trophy-link {
+  color: var(--color-text);
+  font-weight: bold;
+}
+
+.cu-trophy-link:hover,
+.cu-trophy-link:focus-visible {
+  color: var(--color-gold);
+}
+
+.cu-trophy .cu-challenge {
+  margin-top: 0.3rem;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: var(--color-text-muted);
+}
+
+.cu-trophy .cu-holders {
+  margin-top: 0.3rem;
+  font-size: 0.8rem;
+  color: var(--color-text-dim);
+}
+
+.cu-trophy[data-cu-unclaimed="true"] .cu-holders {
+  color: var(--color-gold);
+}
+
+.cu-trophy .cu-trophy-note {
+  margin-top: 0.3rem;
+  font-size: 0.8rem;
+  font-style: italic;
+  color: var(--color-text-subtle);
+}
+
+.cu-trophy:target {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 2px;
+}
+
+.cu-standings-note {
+  text-align: center;
+  margin: 0.75rem 0 0;
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+}
+
+.cu-note {
+  margin: 0 0 1.25rem;
+  padding: 0.6rem 0.9rem;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--color-text-muted);
+  background-color: var(--color-bg-alt);
+  border-left: 3px solid var(--color-gold);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+
+.cu-note a {
+  color: var(--color-gold);
+  font-weight: bold;
+}
+
+.cu-schedule-note {
+  margin-top: 0.75rem;
+  color: var(--color-text-muted);
+}
+
+.cu-rules-link {
+  color: var(--color-gold);
+  font-weight: bold;
+}
+
+.cu-archive-wall {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  aspect-ratio: 1;
+  background-color: var(--color-bg);
+  border-bottom: 1px solid var(--color-border);
+  overflow: hidden;
+}
+
+.cu-archive-wall img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (max-width: 480px) {
+  .cu-game {
+    grid-template-columns: 4.5rem minmax(0, 1fr);
+  }
+
+  .cu-filter {
+    flex-basis: 100%;
+    justify-content: space-between;
+  }
+
+  .cu-filter-check {
+    justify-content: flex-start;
+  }
+
+  .cu-filter select {
+    flex: 1;
+    min-width: 0;
+  }
+}

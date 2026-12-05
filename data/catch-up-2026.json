@@ -1,0 +1,17 @@
+{
+  "event": "Catch-Up Mania 2026",
+  "page": "catch-up-mania-2026.html",
+  "window": {
+    "start": "2026-12-01",
+    "end": "2026-12-31"
+  },
+  "creditMonth": "Dec 2026",
+  "locked": {
+    "trophy-super-punch-out-highscore": "This record stays with its current holder."
+  },
+  "records": {
+    "trophy-cannon-spike-highcombo": "Highest submission received by December 31 wins.",
+    "trophy-cannon-spike-highscore": "Highest submission received by December 31 wins."
+  },
+  "awards": []
+}

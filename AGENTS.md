@@ -28,6 +28,7 @@ This repository is the static Retro Game Club site. `README.md`, especially **Mo
 - Closest Rival is points-based, excludes exact-point ties, and resolves distance ties toward higher points. Mandos's minimal profile has no rival/head-to-head panels.
 - Monthly player counts are distinct trophy winners only.
 - Credit every tier of a bonus game's trophies to the first calendar month of its scheduled window; ordinary games use their scheduled month. Use that attribution throughout holder labels, profiles, month aggregates, streaks, and yearly totals. It is not an actual completion day: preserve separately supplied timestamps, and do not redate unrelated historical awards.
+- Catch-Up Mania (every December): no new monthly page; every past trophy reopens. Credit catch-up awards to that December, record them in `data/catch-up-<year>.json`, and regenerate the hub with `node tools/build-catch-up-board.js --write` (`--check` must pass). See README "Annual Catch-Up Mania".
 
 ## Change discipline
 

@@ -52,6 +52,7 @@ If any field is missing, preserve scope with an explicit placeholder and list th
 - Reference asset scripts from an old workstation may not exist. Recreate the documented output with available repo tooling rather than assuming a machine-local path.
 - Do not update only the latest navigation or only a winner's headline totals; both create silent drift.
 - Do not count bonus games before defined trophies are earned.
+- December is Catch-Up Mania, not a normal rollover: follow README "Annual Catch-Up Mania (December)" instead of creating a new game page.
 - Do not treat a specialist report as verification; inspect the merged working tree and rerun the audit.
 
 ## Verification

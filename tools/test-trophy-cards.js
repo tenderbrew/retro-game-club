@@ -52,7 +52,9 @@ const EXPECTED_COUNTS = {
   'profile-rarest-spotlight-summary': 18,
   'leaderboard-latest-text-link': 27,
   'ordinary-non-presentation-link': 18,
+  'catch-up-board-text-link': 66,
 };
+const CATCH_UP_PAGE = /^catch-up-mania-\d{4}\.html$/;
 const VOID = new Set(['area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'param', 'source', 'track', 'wbr']);
 
 function attrs(source) {
@@ -245,6 +247,7 @@ check('every discovered trophy presentation has an always-visible canonical CHAL
       else if (hasClass(anchor, 'timeline-entry')) type = 'profile-timeline-compact';
       else if (hasClass(anchor, 'crown-jewel-stage')) { type = 'profile-crown-jewel'; container = ancestor(anchor, n => hasClass(n, 'crown-jewel')); }
       else if (ancestor(anchor, n => hasClass(n, 'latest-col'))) type = 'leaderboard-latest-text-link';
+      else if (hasClass(anchor, 'cu-trophy-link') && CATCH_UP_PAGE.test(rel)) type = 'catch-up-board-text-link';
       else if (rel.startsWith('games/') && descendants(anchor, n => n.tag === 'img').length) type = 'ordinary-non-presentation-link';
       else throw new Error(`${rel}: unknown trophy-bearing link/card type for ${id}`);
       candidates.push({ type, node: container, id });
@@ -263,7 +266,7 @@ check('every discovered trophy presentation has an always-visible canonical CHAL
       assert.ok(item.node, `${rel}: ${item.type} has no containing element`);
       assert.ok(item.id && definitionIds.has(item.id), `${rel}: ${item.type} has no valid trophy target ID`);
       if (item.type === 'profile-rarest-spotlight-summary') assert.strictEqual(item.explicitId, item.id, `${rel}: rarest spotlight needs explicit data-trophy-id`);
-      if (item.type === 'leaderboard-latest-text-link' || item.type === 'ordinary-non-presentation-link' || item.type === 'game-achievement-prose') {
+      if (item.type === 'leaderboard-latest-text-link' || item.type === 'ordinary-non-presentation-link' || item.type === 'game-achievement-prose' || item.type === 'catch-up-board-text-link') {
         assert.strictEqual(descendants(item.node, n => hasClass(n, 'trophy-challenge-plate')).length, 0, `${rel}: ${item.type} must stay text/image-only`);
         continue;
       }
@@ -580,6 +583,27 @@ check('unknown new trophy-bearing visual anchor classes are rejected', () => {
     `href="trophies/${knownId}.html"`,
     'href="trophies/trophy-not-a-definition.html"',
   ), /unknown trophy ID trophy-not-a-definition/i);
+});
+
+check('Catch-Up Mania text links are accepted only on catch-up pages', () => {
+  const hubLink = `<a class="cu-trophy-link" href="trophies/${knownId}.html">The Tome Opens</a>`;
+  const hubPage = () => `<!doctype html>\n<html lang="en"><body><main>\n  <p>${hubLink}</p>\n</main></body></html>\n`;
+  const fixture = freshFixture();
+  fs.writeFileSync(path.join(fixture, 'catch-up-mania-2099.html'), hubPage());
+  const before = snapshot(fixture);
+  assert.match(runSync(fixture, '--check'), /synchronized/i, 'catch-up hub text link rejected');
+  assertSnapshot(fixture, before);
+  assert.match(runSync(fixture, '--write'), /0 files changed/i, 'catch-up hub text link gained managed markup');
+  expectRejected('catch-up link class outside a catch-up page', fixture => replaceOnce(
+    path.join(fixture, knownCard), '</main>', `  ${hubLink}\n</main>`,
+  ), /unknown trophy-bearing.*cu-trophy-link/i);
+  expectRejected('unknown trophy-bearing class on a catch-up page', fixture => fs.writeFileSync(
+    path.join(fixture, 'catch-up-mania-2099.html'),
+    hubPage().replace('class="cu-trophy-link"', 'class="cu-trophy-card"'),
+  ), /unknown trophy-bearing.*cu-trophy-card/i);
+  expectRejected('catch-up link class on a misnamed page', fixture => fs.writeFileSync(
+    path.join(fixture, 'catch-up-mania.html'), hubPage(),
+  ), /unknown trophy-bearing.*cu-trophy-link/i);
 });
 
 check('real fixture mutations are rejected without writes and sync is idempotent', () => {

@@ -80,6 +80,7 @@ function validateTrophyAnchors(file, source) {
     else if (classes.includes('timeline-entry')) handled = rel.startsWith(`users${path.sep}`);
     else if (classes.includes('crown-jewel-stage')) handled = rel.startsWith(`users${path.sep}`);
     else if (rel === 'leaderboards.html') handled = true;
+    else if (classes.includes('cu-trophy-link')) handled = /^catch-up-mania-\d{4}\.html$/.test(rel); // text-only event board links
     else if (rel.startsWith(`games${path.sep}`) && /<img\b/i.test(anchor)) handled = true;
     if (!handled) throw new Error(`${rel}: unknown trophy-bearing presentation ${classes.join('.') || '(no class)'} for ${id}`);
   }
